@@ -216,5 +216,23 @@ document.getElementById("yr").textContent = new Date().getFullYear();
     });
 })();
 </script>
+<style>
+  /* Make photos harder to drag or long-press to save */
+  img, .photo {
+    -webkit-user-drag: none;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+  }
+</style>
+<script>
+  // Block the right-click menu and dragging on photos only (the rest of the page works normally)
+  document.addEventListener("contextmenu", function (e) {
+    if (e.target.closest("img, .photo, .item, .lb")) e.preventDefault();
+  });
+  document.addEventListener("dragstart", function (e) {
+    if (e.target.tagName === "IMG") e.preventDefault();
+  });
+</script>
 </body>
 </html>
