@@ -1,5 +1,15 @@
 [
   {
+    "name": "Bar Mitzva",
+    "url": "https://soshiphotography.pixieset.com/orbachbarmitzva/",
+    "thumbnail": "/images/9e40e66d93477eaf21a372a8.webp"
+  },
+  {
+    "name": "Lancz",
+    "url": "https://soshiphotography.pixieset.com/lancz/",
+    "thumbnail": "/images/7d43206c0d27671cd951bfc8.jpg"
+  },
+  {
     "name": "Plotkin",
     "url": "https://soshiphotography.pixieset.com/plotkin/",
     "thumbnail": "/images/afe25b07e415311b0f8fa7e0.jpg"
@@ -8,10 +18,5 @@
     "name": "Noscow",
     "url": "https://soshiphotography.pixieset.com/noscow/",
     "thumbnail": "/images/5d9386ec46f0516a8d6a5df6.jpg"
-  },
-  {
-    "name": "Lancz",
-    "url": "https://soshiphotography.pixieset.com/lancz/",
-    "thumbnail": "/images/7d43206c0d27671cd951bfc8.jpg"
   }
 ]
