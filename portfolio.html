@@ -63,6 +63,10 @@
     color: var(--accent); display: block; margin-bottom: 12px;
   }
   h1 { font-weight: 400; font-size: clamp(2rem, 4.5vw, 3rem); }
+  .portfolio-intro {
+    max-width: 680px; margin: 16px auto 0; color: var(--muted);
+    font-size: 1.08rem; line-height: 1.7;
+  }
 
   /* Photo grid: filled from data/portfolio.json */
   .grid { display: flex; gap: 14px; align-items: flex-start; padding: 20px 3vw 90px; max-width: 1500px; margin: 0 auto; }
@@ -169,6 +173,7 @@
 
 <div class="page-title">
   <h1>Portfolio</h1>
+  <p class="portfolio-intro">Explore natural family photography, children’s portraits, and individual portraits by Soshi Photography in Jerusalem, Israel. Whether you live here or are visiting Jerusalem, sessions are relaxed and focused on capturing genuine moments in beautiful outdoor settings.</p>
 </div>
 
 <main class="grid" id="grid"></main>
