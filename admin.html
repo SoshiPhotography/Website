@@ -6,141 +6,93 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Client Tracker | Soshi Photography</title>
 <style>
-  body { font-family: system-ui, sans-serif; background: #fcfbf9; color: #36363a; max-width: 760px; margin: 0 auto; padding: 24px 16px; }
-  h1 { font-weight: 400; }
-  form { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 24px; align-items: center; }
-  input, select, button { font: inherit; padding: 9px 12px; border: 1px solid #cfd8e0; border-radius: 6px; background: #fff; color: inherit; }
-  button { cursor: pointer; background: #dbe7f0; }
-  .table-wrap { overflow-x: auto; }
-  table { width: 100%; border-collapse: collapse; }
-  th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid #e6e6e6; }
-  .unpaid { background: #fbe3d6; }
-  #message { color: #a23b2a; min-height: 1.4em; }
-  [hidden] { display: none !important; }
+:root{font-family:system-ui,-apple-system,sans-serif;color:#30353a;background:#f7f8fa;font-size:15px;--blue:#54788e;--border:#dce2e6;--muted:#64727b;--peach:#f7e2d9}
+*{box-sizing:border-box}body{margin:0}main,.top{max-width:1500px;margin:auto;padding:24px 28px}header{background:white;border-bottom:1px solid var(--border)}.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:18px}.brand{font-size:13px;letter-spacing:.06em;color:var(--blue);font-weight:650}.brand h1{font-size:23px;letter-spacing:normal;color:#30353a;margin:3px 0 0;font-weight:550}button,input,select,textarea{font:inherit;border:1px solid var(--border);border-radius:7px;background:white;padding:9px 12px;color:inherit}button{cursor:pointer;font-weight:600}button:hover{background:#e9f0f4}button.primary{background:#54788e;color:white;border-color:#54788e}button.primary:hover{background:#416678}button:disabled{opacity:.6;cursor:wait}button.danger{color:#9b4141}button.ghost{background:white}label{display:grid;gap:5px;font-size:13px;color:var(--muted);font-weight:600}label input,label select,label textarea{width:100%;font-weight:400;color:#30353a}textarea{resize:vertical;min-height:90px}input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid #739ab4;outline-offset:2px}.actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.notice{padding:12px;margin:0 0 14px;background:#fce7e3;border:1px solid #e3bdb6;border-radius:7px;color:#952f29;white-space:pre-wrap}.notice.ok{background:#e4f2e9;color:#316748;border-color:#c2decc}.login{max-width:440px;margin:6vh auto;padding:25px;background:white;border:1px solid var(--border);border-radius:12px;display:grid;gap:15px}.login h2{margin:0;font-weight:550;font-size:21px}.login p{margin:0;color:var(--muted)}.stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-bottom:22px}.stat{background:white;border:1px solid var(--border);padding:15px;border-radius:9px}.stat small{display:block;color:var(--muted)}.stat strong{display:block;font-size:27px;font-weight:600;margin-top:5px}.toolbar{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:12px;align-items:center}.toolbar input{flex:1;min-width:200px}.toolbar select{max-width:100%}.panel{background:white;border:1px solid var(--border);border-radius:10px;overflow:hidden}.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:1020px}th{background:#edf2f5;font-size:12px;text-transform:none;letter-spacing:.015em;text-align:left;font-weight:650;color:#465761;white-space:nowrap}td,th{padding:12px 13px;border-bottom:1px solid #e8ecef;vertical-align:middle}tbody tr:last-child td{border-bottom:0}tbody tr:hover{background:#f9fbfc}td:first-child{font-weight:600}.sub{font-size:12px;color:var(--muted);font-weight:400;display:block;margin-top:3px}.pill{border-radius:100px;padding:4px 9px;font-size:12px;font-weight:600;display:inline-block;white-space:nowrap;background:#edf1f4;color:#52636e}.paid{background:#dcefe3;color:#24663b}.unpaid{background:#f8dede;color:#982f34}.part-paid{background:#ffeac4;color:#815712}.complimentary{background:#e0eaf1;color:#41667c}.not-verified{background:#f3edda;color:#756129}.confirmed,.delivered{background:#dcefe3;color:#24663b}.tentative,.planning{background:#f3edda;color:#756129}.empty{padding:30px;text-align:center;color:var(--muted)}.footer{padding:12px 16px;display:flex;justify-content:space-between;color:var(--muted);font-size:13px}.row-actions button{padding:6px 11px}.over{color:#982f34}.dialog{max-width:760px;width:calc(100% - 24px);max-height:90vh;border:1px solid var(--border);border-radius:12px;padding:0;box-shadow:0 20px 70px #28394a30}.dialog::backdrop{background:#26384680}.dialog-header,.dialog-footer{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;border-bottom:1px solid var(--border);position:sticky;top:0;background:white;z-index:1}.dialog-footer{border:0;border-top:1px solid var(--border);bottom:0;top:auto}.dialog-header h2{margin:0;font-size:20px;font-weight:550}.fields{padding:20px;display:grid;grid-template-columns:1fr 1fr;gap:14px}.section-title{grid-column:1/-1;color:var(--blue);font-size:15px;font-weight:650;margin:6px 0 -4px;border-bottom:1px solid var(--border);padding-bottom:7px}.wide{grid-column:1/-1}.hint{font-size:12px;color:var(--muted);font-weight:400}.balance{font-size:14px;background:#eef3f6;padding:10px;border-radius:6px;align-self:end}.loading{opacity:.6}[hidden]{display:none!important}
+@media(max-width:820px){main,.top{padding:16px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stat:first-child{grid-column:1/-1}.top{align-items:flex-start}.brand h1{font-size:20px}.fields{grid-template-columns:1fr}.wide{grid-column:1}.toolbar input{min-width:100%;width:100%}.dialog-footer{gap:8px;flex-wrap:wrap}.actions button{font-size:13px}}
 </style>
 </head>
 <body>
-<h1>Client Tracker</h1>
-<p id="message" role="alert"></p>
-
-<form id="login">
-  <input type="email" id="email" placeholder="Email" autocomplete="username" required>
-  <input type="password" id="password" placeholder="Password" autocomplete="current-password" required>
-  <button>Log in</button>
-</form>
-
-<main id="app" hidden>
-  <form id="add">
-    <input id="name" placeholder="Client name" required>
-    <select id="type"><option>Mini</option><option>Signature</option><option>Full</option></select>
-    <input type="date" id="date" required aria-label="Session date">
-    <label><input type="checkbox" id="paid"> Paid</label>
-    <button>Add session</button>
-  </form>
-  <div class="table-wrap">
-    <table>
-      <thead><tr><th>Client</th><th>Type</th><th>Date</th><th>Payment</th><th></th></tr></thead>
-      <tbody id="rows"></tbody>
-    </table>
-  </div>
-  <p><button type="button" id="download">Download backup</button> <button type="button" id="logout">Log out</button></p>
+<header><div class="top"><div class="brand">SOSHI PHOTOGRAPHY<h1>Client Tracker</h1></div><div id="headerActions" class="actions" hidden><button id="download">Download CSV</button><button id="logout">Log out</button></div></div></header>
+<main>
+<p id="message" class="notice" role="status" hidden></p>
+<form id="login" class="login"><h2>Log in</h2><p>Access your private client records.</p><label>Email<input type="email" id="email" autocomplete="username" required></label><label>Password<input id="password" type="password" autocomplete="current-password" required></label><button class="primary">Log in</button></form>
+<section id="app" hidden>
+<div class="stats"><div class="stat"><small>Total sessions</small><strong id="total">0</strong></div><div class="stat"><small>Paid</small><strong id="paidCount">0</strong></div><div class="stat"><small>Unpaid / part paid</small><strong id="unpaidCount">0</strong></div><div class="stat"><small>Complimentary</small><strong id="freeCount">0</strong></div><div class="stat"><small>Payment not verified</small><strong id="unknownCount">0</strong></div></div>
+<div class="toolbar"><input id="search" type="search" aria-label="Search clients" placeholder="Search client, email, location…"><select id="typeFilter" aria-label="Filter by shoot type"></select><select id="paymentFilter" aria-label="Filter by payment"></select><select id="sessionFilter" aria-label="Filter by session status"></select><button id="add" class="primary">+ Add session</button></div>
+<div class="panel"><div class="table-wrap"><table><thead><tr><th>Client</th><th>Session type</th><th>Date &amp; time</th><th>Session status</th><th>Payment</th><th>Fee</th><th>Balance</th><th>Gallery</th><th>Marketing</th><th>Actions</th></tr></thead><tbody id="rows"></tbody></table></div><div id="empty" class="empty" hidden>No matching sessions.</div><div class="footer"><span id="count"></span><span id="balances"></span></div></div>
+</section>
 </main>
-
+<dialog id="editor" class="dialog"><form id="editForm"><div class="dialog-header"><h2 id="editorTitle">Add session</h2><button type="button" id="closeEditor" aria-label="Close">Close</button></div><div class="fields">
+<div id="editorError" class="notice wide" role="alert" hidden></div>
+<div class="section-title">Client</div>
+<label>Client name<input id="client_name" required maxlength="200"></label><label>Email<input id="client_email" type="email"></label><label>Phone<input id="phone" type="tel"></label>
+<div class="section-title">Session</div>
+<label>Photoshoot type<select id="shoot_type"></select></label><label>Package<select id="session_type"></select></label><label>Session date<input id="session_date" type="date"></label><label>Time<input id="session_time" type="time"></label><label>Location<input id="location"></label><label>Session status<select id="session_status"></select></label>
+<div class="section-title">Payment</div>
+<label>Booking type<select id="booking_type"></select></label><label>Currency<select id="currency"></select></label><label>Session fee<input id="session_fee" type="number" min="0" step="0.01" placeholder="Unknown"></label><label>Amount paid<input id="amount_paid" type="number" min="0" step="0.01" placeholder="Unknown"></label><label>Payment status<select id="payment_state"></select><span class="hint">Automatically calculated when fee and payment are entered.</span></label><div id="balancePreview" class="balance"></div>
+<div class="section-title">Gallery &amp; marketing</div>
+<label>Marketing permission<select id="usage_permission"></select></label><label>Gallery status<select id="gallery_status"></select></label><label>Editing status<select id="editing_status"></select></label><label class="wide">Notes<textarea id="notes"></textarea></label></div>
+<div class="dialog-footer"><button id="deleteSession" class="danger" type="button" hidden>Delete session</button><div class="actions"><button id="cancelEditor" type="button">Cancel</button><button id="saveSession" type="submit" class="primary">Save session</button></div></div></form></dialog>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-// Paste your two values from Supabase here. Never paste a secret or service_role key.
 const SUPABASE_URL = 'https://zwksfwiiltnpfpcropth.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_PWuW_7bC_8dp2CIhVw9PGw_BtOjG5ku';
-
-// persistSession: false keeps the login in memory only, so leaving or reloading the page logs you out
-const db = supabase.createClient(SUPABASE_URL, SUPABASE_KEY, { auth: { persistSession: false } });
-const $ = id => document.getElementById(id);
-let sessions = [];
-
-const say = error => { $('message').textContent = error ? error.message : ''; };
-
-async function load() {
-  const { data, error } = await db.from('sessions').select('*').order('session_date', { ascending: false });
-  say(error);
-  if (error) return;
-  sessions = data;
-  $('rows').replaceChildren(...sessions.map(row));
-}
-
-function row(s) {
-  const tr = document.createElement('tr');
-  if (!s.paid) tr.className = 'unpaid';
-  const date = new Date(s.session_date + 'T00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
-  for (const text of [s.client_name, s.session_type, date]) {
-    tr.insertCell().textContent = text;
-  }
-  tr.insertCell().append(button(s.paid ? 'Paid' : 'Not paid', async () => {
-    const { error } = await db.from('sessions').update({ paid: !s.paid }).eq('id', s.id);
-    if (error) say(error); else load();
-  }));
-  tr.insertCell().append(button('Delete', async () => {
-    if (!confirm('Delete the session for ' + s.client_name + '?')) return;
-    const { error } = await db.from('sessions').delete().eq('id', s.id);
-    if (error) say(error); else load();
-  }));
-  return tr;
-}
-
-function button(label, onClick) {
-  const b = document.createElement('button');
-  b.type = 'button';
-  b.textContent = label;
-  b.onclick = onClick;
-  return b;
-}
-
-function show(loggedIn) {
-  $('login').hidden = loggedIn;
-  $('app').hidden = !loggedIn;
-  if (loggedIn) load(); else $('rows').replaceChildren();
-}
-
-$('login').onsubmit = async e => {
-  e.preventDefault();
-  const { error } = await db.auth.signInWithPassword({ email: $('email').value, password: $('password').value });
-  say(error);
-  if (!error) { $('password').value = ''; lastActive = Date.now(); show(true); }
+const db=supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{persistSession:false}});
+const $=id=>document.getElementById(id);
+const choices={
+shoot_type:['Not specified','Family','Cake smash','Upsherin','Bar mitzva','Bat mitzva','Newborn','Portrait','Couple','Event','Other'],
+session_type:['Not specified','Mini','Signature','Full','Custom'],
+session_status:['Planning','Tentative','Confirmed','Completed','Gallery available','Cancelled'],
+booking_type:['Not specified','Paid session','Model call','Raffle','Complimentary'],
+currency:['','USD','ILS'],
+payment_state:['Not verified','Unpaid','Part paid','Paid','Complimentary'],
+usage_permission:['Not confirmed','Full marketing','Website only','Children only – website','Children only – agreed use','Permission to post','Private'],
+gallery_status:['Not started','Available','Preparing','Ready to deliver','Delivered','Not verified'],
+editing_status:['Not started','Light edits in progress','Lightly edited','Awaiting selections','Signature editing','Complete','Not verified']
 };
-
-$('add').onsubmit = async e => {
-  e.preventDefault();
-  const { error } = await db.from('sessions').insert({
-    client_name: $('name').value.trim(),
-    session_type: $('type').value,
-    session_date: $('date').value,
-    paid: $('paid').checked
-  });
-  say(error);
-  if (!error) { $('add').reset(); load(); }
-};
-
-$('logout').onclick = async () => { await db.auth.signOut(); show(false); };
-
-$('download').onclick = () => {
-  const cell = v => '"' + String(v).replace(/^[=+\-@]/, "'$&").replace(/"/g, '""') + '"';
-  const lines = [['Client', 'Type', 'Date', 'Paid'], ...sessions.map(s => [s.client_name, s.session_type, s.session_date, s.paid ? 'Yes' : 'No'])];
-  const link = document.createElement('a');
-  link.href = URL.createObjectURL(new Blob(['\ufeff' + lines.map(l => l.map(cell).join(',')).join('\n')], { type: 'text/csv' }));
-  link.download = 'clients.csv';
-  link.click();
-};
-
-// Reload if the browser brings the page back from memory with the Back button
-window.addEventListener('pageshow', e => { if (e.persisted) location.reload(); });
-
-// Also log out after 10 minutes without a click, key press or scroll
-const IDLE_LIMIT = 10 * 60 * 1000;
-let lastActive = Date.now();
-const checkIdle = () => { if (!$('app').hidden && Date.now() - lastActive > IDLE_LIMIT) location.reload(); };
-for (const type of ['pointerdown', 'keydown', 'scroll']) {
-  window.addEventListener(type, () => { checkIdle(); lastActive = Date.now(); }, { passive: true });
+function options(el,list,all){el.replaceChildren();if(all)el.add(new Option(all,''));for(const v of list)el.add(new Option(v||'Not specified',v));}
+for(const [id,values] of Object.entries(choices))options($(id),values);
+options($('typeFilter'),choices.shoot_type,'All shoot types');
+options($('paymentFilter'),choices.payment_state,'All payments');
+options($('sessionFilter'),choices.session_status,'All session statuses');
+let sessions=[],editing=null,loggedIn=false,saving=false,lastActive=Date.now();
+const free=s=>['Model call','Raffle','Complimentary'].includes(s.booking_type);
+const known=v=>v!==null&&v!==undefined&&v!=='';
+const money=(v,c)=>!known(v)?'—':(c?c+' ':'')+Number(v).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+function payment(s){if(free(s))return 'Complimentary';if(known(s.session_fee)&&known(s.amount_paid)){const f=Number(s.session_fee),p=Number(s.amount_paid);return p>=f?'Paid':p===0?'Unpaid':'Part paid';}return s.payment_state&&s.payment_state!=='Complimentary'?s.payment_state:s.paid?'Paid':'Not verified';}
+function balance(s){if(free(s))return 0;if(known(s.session_fee)&&known(s.amount_paid))return Math.max(0,Number(s.session_fee)-Number(s.amount_paid));return null;}
+function notify(message,success=false,target=$('message')){target.hidden=!message;target.textContent=message||'';target.classList.toggle('ok',success);}
+function dateLabel(s){if(!s.session_date)return 'Not scheduled';const date=new Date(s.session_date+'T00:00:00');return date.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});}
+function timeLabel(t){if(!t)return '';const [h,m]=t.split(':');return (Number(h)%12||12)+':'+m+' '+(Number(h)>=12?'PM':'AM');}
+function pill(text){const el=document.createElement('span');el.className='pill '+text.toLowerCase().replace(/\s+/g,'-');el.textContent=text;return el;}
+function sub(text){const el=document.createElement('span');el.className='sub';el.textContent=text;return el;}
+function cell(tr,text){const el=tr.insertCell();if(text!==undefined)el.textContent=text;return el;}
+function render(){
+ const q=$('search').value.trim().toLowerCase(),ty=$('typeFilter').value,pay=$('paymentFilter').value,st=$('sessionFilter').value;
+ const shown=sessions.filter(s=>(!q||[s.client_name,s.email,s.phone,s.location,s.notes].some(v=>String(v||'').toLowerCase().includes(q)))&&(!ty||s.shoot_type===ty)&&(!pay||payment(s)===pay)&&(!st||s.session_status===st));
+ $('total').textContent=sessions.length;$('paidCount').textContent=sessions.filter(s=>payment(s)==='Paid').length;$('unpaidCount').textContent=sessions.filter(s=>['Unpaid','Part paid'].includes(payment(s))).length;$('freeCount').textContent=sessions.filter(s=>payment(s)==='Complimentary').length;$('unknownCount').textContent=sessions.filter(s=>payment(s)==='Not verified').length;
+ $('rows').replaceChildren();for(const s of shown){
+ const tr=document.createElement('tr');const name=cell(tr,s.client_name);if(s.email)name.append(sub(s.email));const type=cell(tr,s.shoot_type||'Not specified');if(s.session_type!=='Not specified')type.append(sub(s.session_type));const date=cell(tr,dateLabel(s));if(s.session_time)date.append(sub(timeLabel(s.session_time)));if(s.location)date.append(sub(s.location));cell(tr).append(pill(s.session_status||'Planning'));const pay=cell(tr);pay.append(pill(payment(s)));if(s.booking_type!=='Not specified')pay.append(sub(s.booking_type));cell(tr,money(s.session_fee,s.currency));cell(tr,money(balance(s),s.currency));const g=cell(tr,s.gallery_status||'Not started');if(s.editing_status&&s.editing_status!=='Not started')g.append(sub(s.editing_status));cell(tr,s.usage_permission||'Not confirmed');
+ const edit=document.createElement('button');edit.type='button';edit.textContent='Edit';edit.setAttribute('aria-label','Edit '+s.client_name);edit.onclick=()=>openEditor(s);const a=cell(tr);a.className='row-actions';a.append(edit);$('rows').append(tr);}
+ $('empty').hidden=shown.length!==0;$('count').textContent=shown.length+' of '+sessions.length+' sessions';
+ const totals={};for(const s of sessions){const b=balance(s);if(s.currency&&b>0)totals[s.currency]=(totals[s.currency]||0)+b;}
+ $('balances').textContent=Object.keys(totals).length?'Known outstanding: '+Object.entries(totals).map(([c,v])=>money(v,c)).join(' · '):'';
 }
-setInterval(checkIdle, 15000);
+async function load(){const {data,error}=await db.from('sessions').select('*').order('session_date',{ascending:false,nullsFirst:false}).order('created_at',{ascending:false});if(!loggedIn)return;if(error){notify(error.message);return;}sessions=data||[];render();}
+function show(on){loggedIn=on;$('login').hidden=on;$('app').hidden=!on;$('headerActions').hidden=!on;if(on){lastActive=Date.now();load();}else{sessions=[];editing=null;$('rows').replaceChildren();$('editForm').reset();$('search').value='';for(const id of ['typeFilter','paymentFilter','sessionFilter'])$(id).value='';if($('editor').open)$('editor').close();$('password').value='';}}
+$('login').onsubmit=async e=>{e.preventDefault();const b=$('login').querySelector('button');b.disabled=true;notify('');try{const {error}=await db.auth.signInWithPassword({email:$('email').value,password:$('password').value});if(error)notify(error.message);else{$('password').value='';show(true);}}catch(err){notify(err.message);}finally{b.disabled=false;}};
+$('logout').onclick=async()=>{show(false);notify('');await db.auth.signOut();};
+const valueFields=['client_name','phone','session_date','session_time','location','shoot_type','session_type','session_status','booking_type','currency','session_fee','amount_paid','payment_state','usage_permission','gallery_status','editing_status','notes'];
+function openEditor(s){editing=s?s.id:null;$('editForm').reset();notify('',false,$('editorError'));for(const k of valueFields){const el=$(k),value=s?.[k];if(el.tagName==='SELECT'){if(known(value)&&!Array.from(el.options).some(o=>o.value===value))el.add(new Option(value,value));el.value=known(value)?value:choices[k][0];}else{el.value=known(value)?(k==='session_time'?String(value).slice(0,5):value):'';}}$('client_email').value=s?.email||'';$('editorTitle').textContent=s?'Edit session':'Add session';$('deleteSession').hidden=!s;refreshPreview();$('editor').showModal();}
+function getData(){const data={};for(const k of valueFields){const v=$(k).value.trim();data[k]=['session_fee','amount_paid'].includes(k)?(v===''?null:Number(v)):v||null;}data.email=$('client_email').value.trim()||null;data.client_name=$('client_name').value.trim();if(free(data)){data.session_fee=0;data.amount_paid=null;data.payment_state='Complimentary';}else{data.payment_state=payment(data);}data.paid=data.payment_state==='Paid';return data;}
+function refreshPreview(){const s=getData();const auto=free(s)||(known(s.session_fee)&&known(s.amount_paid));$('session_fee').disabled=free(s);$('amount_paid').disabled=free(s);$('payment_state').disabled=auto;if(auto)$('payment_state').value=payment(s);$('balancePreview').textContent=payment(s)+' · Balance: '+money(balance(s),s.currency);}
+$('editForm').addEventListener('input',refreshPreview);$('booking_type').addEventListener('change',()=>{if(!free({booking_type:$('booking_type').value})&&$('payment_state').value==='Complimentary')$('payment_state').value='Not verified';refreshPreview();});
+$('add').onclick=()=>openEditor(null);for(const id of ['closeEditor','cancelEditor'])$(id).onclick=()=>{if(!saving)$('editor').close();};$('editor').addEventListener('cancel',e=>{if(saving)e.preventDefault();});
+$('editForm').onsubmit=async e=>{e.preventDefault();if(saving||!loggedIn)return;const data=getData();if(!data.client_name){notify('Enter a client name.',false,$('editorError'));return;}if(!free(data)&&(known(data.session_fee)||known(data.amount_paid))&&!data.currency){notify('Select a currency for payment amounts.',false,$('editorError'));return;}saving=true;$('saveSession').disabled=true;$('deleteSession').disabled=true;try{const result=editing?await db.from('sessions').update(data).eq('id',editing):await db.from('sessions').insert(data);if(result.error)notify(result.error.message,false,$('editorError'));else{$('editor').close();notify('Session saved.',true);await load();}}catch(err){notify(err.message,false,$('editorError'));}finally{saving=false;$('saveSession').disabled=false;$('deleteSession').disabled=false;}};
+$('deleteSession').onclick=async()=>{if(!editing||saving||!confirm('Permanently delete this session?'))return;saving=true;$('deleteSession').disabled=true;$('saveSession').disabled=true;try{const {error}=await db.from('sessions').delete().eq('id',editing);if(error)notify(error.message,false,$('editorError'));else{$('editor').close();notify('Session deleted.',true);await load();}}finally{saving=false;$('deleteSession').disabled=false;$('saveSession').disabled=false;}};
+for(const id of ['search','typeFilter','paymentFilter','sessionFilter'])$(id).addEventListener('input',render);
+$('download').onclick=()=>{const headers=['Client','Session type','Package','Date','Time','Location','Session status','Booking type','Currency','Session fee','Amount paid','Balance due','Payment status','Email','Phone','Usage permission','Gallery status','Editing status','Notes'];const data=sessions.map(s=>[s.client_name,s.shoot_type,s.session_type,s.session_date,s.session_time,s.location,s.session_status,s.booking_type,s.currency,s.session_fee,s.amount_paid,balance(s),payment(s),s.email,s.phone,s.usage_permission,s.gallery_status,s.editing_status,s.notes]);const csv=v=>'"'+String(v??'').replace(/^[=+\-@]/,"'$&").replace(/"/g,'""')+'"';const blob=new Blob(['\ufeff'+[headers,...data].map(r=>r.map(csv).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'});const link=document.createElement('a');link.href=URL.createObjectURL(blob);link.download='soshi-photography-clients.csv';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1000);};
+window.addEventListener('pageshow',e=>{if(e.persisted)location.reload();});const idleLimit=600000;for(const type of ['pointerdown','keydown','scroll'])window.addEventListener(type,()=>{if(loggedIn&&Date.now()-lastActive>idleLimit){location.reload();return;}lastActive=Date.now();},{passive:true});setInterval(()=>{if(loggedIn&&Date.now()-lastActive>idleLimit)location.reload();},15000);
 </script>
 </body>
 </html>
