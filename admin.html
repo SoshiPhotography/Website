@@ -52,7 +52,8 @@
 const SUPABASE_URL = 'https://zwksfwiiltnpfpcropth.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_PWuW_7bC_8dp2CIhVw9PGw_BtOjG5ku';
 
-const db = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+// persistSession: false keeps the login in memory only, so leaving or reloading the page logs you out
+const db = supabase.createClient(SUPABASE_URL, SUPABASE_KEY, { auth: { persistSession: false } });
 const $ = id => document.getElementById(id);
 let sessions = [];
 
@@ -103,7 +104,7 @@ $('login').onsubmit = async e => {
   e.preventDefault();
   const { error } = await db.auth.signInWithPassword({ email: $('email').value, password: $('password').value });
   say(error);
-  if (!error) { $('password').value = ''; show(true); }
+  if (!error) { $('password').value = ''; lastActive = Date.now(); show(true); }
 };
 
 $('add').onsubmit = async e => {
@@ -129,7 +130,17 @@ $('download').onclick = () => {
   link.click();
 };
 
-db.auth.getSession().then(({ data }) => show(!!data.session));
+// Reload if the browser brings the page back from memory with the Back button
+window.addEventListener('pageshow', e => { if (e.persisted) location.reload(); });
+
+// Also log out after 10 minutes without a click, key press or scroll
+const IDLE_LIMIT = 10 * 60 * 1000;
+let lastActive = Date.now();
+const checkIdle = () => { if (!$('app').hidden && Date.now() - lastActive > IDLE_LIMIT) location.reload(); };
+for (const type of ['pointerdown', 'keydown', 'scroll']) {
+  window.addEventListener(type, () => { checkIdle(); lastActive = Date.now(); }, { passive: true });
+}
+setInterval(checkIdle, 15000);
 </script>
 </body>
 </html>
